@@ -12,9 +12,9 @@
 #include <netinet/ip.h>
 #include <netinet/udp.h>
 
-constexpr std::uint16_t     kDefaultPort = 9000;
+constexpr std::uint16_t     kDefaultPort = 8080;
 constexpr const char*       kDefaultOutput = "output.h264";
-constexpr const char* const kIpAddress = "0.0.0.0";
+constexpr const char* const kIpAddress = "127.0.0.1";
 
 constexpr std::size_t kIPv4HeaderSize = sizeof(struct iphdr);
 constexpr std::size_t kUDPHeaderSize  = sizeof(struct udphdr);
