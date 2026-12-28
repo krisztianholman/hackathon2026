@@ -3,9 +3,52 @@ extern "C" {
 }
 
 #include <iostream>
+#include <stdlib.h>
+#include <string>
 
-int main() {
+#include <netinet/in.h>
+#include <sys/socket.h>
+
+#include <vector> // Krisz will send H264 data in vectors
+
+
+
+void udp_send(std::vector<std::string> payload) {
+
+    std::cout << "Sending a test frame to loopback" << std::endl;
+
+    // creating socket
+    int senderSocket = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+
+    // specifying the address with an ipv4 socket
+    sockaddr_in serverAddress;
+    serverAddress.sin_family = AF_INET;
+    serverAddress.sin_port = htons(8080);
+    serverAddress.sin_addr.s_addr = INADDR_LOOPBACK; // setting to loopback for debug? TODO how to change to fix IP?
+
+    connect(senderSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
+
+
+    for (const auto& msg : payload){ 
+
+        std::cout << msg << "\n";
+        // sendto(senderSocket, msg, strlen(msg), 0);
+
+    }
+
+
+
+}
+
+
+
+int main(int argc, char *argv[]) {
     std::cout << "Hello server!" << std::endl;
     std::cout << "FFmpeg avcodec version: " << avcodec_version() << std::endl;
+
+    std::vector<std::string> test_message = {"Hello", "world", "1", "2", "3"};
+
+    udp_send(test_message);
+
     return 0;
 }
