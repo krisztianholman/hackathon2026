@@ -9,7 +9,7 @@ extern "C" {
 #include <netinet/in.h>
 #include <sys/socket.h>
 
-#include <vector> // Krisz will send H264 data in vectors
+#include <vector> // Krisz sends H264 data in vectors
 
 
 
@@ -24,18 +24,20 @@ void udp_send(std::vector<std::string> payload) {
     sockaddr_in serverAddress;
     serverAddress.sin_family = AF_INET;
     serverAddress.sin_port = htons(8080);
-    serverAddress.sin_addr.s_addr = INADDR_LOOPBACK; // setting to loopback for debug? TODO how to change to fix IP?
-
-    connect(senderSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
+    serverAddress.sin_addr.s_addr = INADDR_LOOPBACK; // setting to loopback for debug, TODO how to change to fix IP?
 
 
+    // iterating over vector elements and calling sendto with the prepared socket
     for (const auto& msg : payload){ 
 
         std::cout << msg << "\n";
-        // sendto(senderSocket, msg, strlen(msg), 0);
+
+        // sendto needs a pointer to the buffer containing the message to transmit
+        const char* message = msg.c_str(); 
+
+        sendto(senderSocket, message, strlen(message), 0);
 
     }
-
 
 
 }
