@@ -33,9 +33,10 @@ void udp_send(std::vector<std::string> payload) {
         std::cout << msg << "\n";
 
         // sendto needs a pointer to the buffer containing the message to transmit
-        const char* message = msg.c_str(); 
+        const char* message = msg.c_str();
 
-        sendto(senderSocket, message, strlen(message), 0);
+
+        sendto(senderSocket, message, strlen(message), 0, serverAddress.sin_addr, sizeof(serverAddress.sin_addr));
 
     }
 
