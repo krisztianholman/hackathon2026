@@ -1,0 +1,26 @@
+{
+    "version": 2,
+    "configurePresets": [
+        {
+            "name": "x86_64_ubuntu2404_vcpkg",
+            "displayName": "Ubuntu 24.04 x64 (GCC 13, C++20, vcpkg)",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "environment": {
+                "VCPKG_ROOT": "/mnt/workspace/vcpkg",
+                "PATH": "/mnt/workspace/vcpkg:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            },
+            "cacheVariables": {
+                "CMAKE_MAKE_PROGRAM": "/usr/bin/make",
+                "CMAKE_TOOLCHAIN_FILE": "/mnt/workspace/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "/usr/bin/gcc-13",
+                "CMAKE_CXX_COMPILER": "/usr/bin/g++-13",
+                "CMAKE_CXX_STANDARD": "20",
+                "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+                "CMAKE_CXX_EXTENSIONS": "OFF"
+            }
+        }
+    ]
+}
