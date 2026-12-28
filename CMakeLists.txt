@@ -3,9 +3,16 @@ project(earthstream VERSION 0.1.0 LANGUAGES C CXX)
 
 find_package(FFMPEG REQUIRED)
 
-add_executable(${PROJECT_NAME} main.cpp)
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
+add_executable(server src/server.cpp)
+target_compile_features(server PUBLIC cxx_std_20)
 
-target_include_directories(${PROJECT_NAME} PRIVATE ${FFMPEG_INCLUDE_DIRS})
-target_link_directories(${PROJECT_NAME} PRIVATE ${FFMPEG_LIBRARY_DIRS})
-target_link_libraries(${PROJECT_NAME} PRIVATE ${FFMPEG_LIBRARIES})
+target_include_directories(server PRIVATE ${FFMPEG_INCLUDE_DIRS})
+target_link_directories(server PRIVATE ${FFMPEG_LIBRARY_DIRS})
+target_link_libraries(server PRIVATE ${FFMPEG_LIBRARIES})
+
+add_executable(client src/client.cpp)
+target_compile_features(client PUBLIC cxx_std_20)
+
+target_include_directories(client PRIVATE ${FFMPEG_INCLUDE_DIRS})
+target_link_directories(client PRIVATE ${FFMPEG_LIBRARY_DIRS})
+target_link_libraries(client PRIVATE ${FFMPEG_LIBRARIES})
