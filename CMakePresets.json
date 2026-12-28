@@ -8,11 +8,11 @@
             "binaryDir": "${sourceDir}/build/${presetName}",
             "environment": {
                 "VCPKG_ROOT": "/mnt/workspace/vcpkg",
-                "PATH": "/mnt/workspace/vcpkg:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                "PATH": "$env{VCPKG_ROOT}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "cacheVariables": {
                 "CMAKE_MAKE_PROGRAM": "/usr/bin/make",
-                "CMAKE_TOOLCHAIN_FILE": "/mnt/workspace/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_C_COMPILER": "/usr/bin/gcc-13",
